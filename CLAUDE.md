@@ -27,6 +27,13 @@ Both target Python 3.12, but are *not* kept in sync: pixi pins exact versions wh
 path floats newer (verified: pip resolves bluesky 1.15.1 / ophyd 1.11.2 vs pixi's 1.14.4 / 1.11.0). `pyproject.toml` is the installable package definition; `pixi.toml`
 is the dev/run environment + task runner.
 
+**apsbits is the exception: always use the latest.** It is floor-only (`>=2.0.4`) in both
+`pixi.toml` and `pyproject.toml` — never pin it to an exact version. The floor stops a solver
+from silently backtracking to an older release; it doesn't need bumping each release. CI runs
+`pip install --upgrade … apsbits`. A committed `pixi.lock` freezes it, so refresh with
+`pixi update apsbits`. If the solver rejects a new apsbits, loosen the conflicting exact pin
+(e.g. `bluesky-base`, `ophyd`) instead of capping apsbits.
+
 ## Placeholder names you must replace
 
 Two kinds of placeholder live in these files:
