@@ -36,6 +36,8 @@ conda activate $ENV_NAME
 pip install apsbits
 ```
 
+To move an existing environment to the latest apsbits: `pip install --upgrade apsbits`
+
 ## Start a fresh BITS environment with pixi
 
 **Build the environment** (also installs apsbits and this package, editable):
@@ -43,6 +45,9 @@ pip install apsbits
 ```bash
 pixi install
 ```
+
+`pixi.lock` freezes the apsbits version once created. To pull in a newer release:
+`pixi update apsbits`
 
 ## Creating a New Instrument
 ```bash

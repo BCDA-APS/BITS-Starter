@@ -57,7 +57,10 @@ tomlkit = ">=0.13.3,<0.14"
 ipython = ">=9.5.0,<10"
 
 [pypi-dependencies]
-apsbits = "==2.0.3"
+# Deliberately NOT pinned: always take the newest apsbits the solver allows. The
+# floor only guards against silently backtracking to an older release; it does not
+# need bumping. An existing pixi.lock freezes the version: `pixi update apsbits`.
+apsbits = ">=2.0.4"
 ophyd-async = { version = ">0.10.0", extras = ["ca", "pva"] }
 # Editable install of this instrument. This key MUST equal [project].name in
 # pyproject.toml; init_repo.sh renames both to the repository name on first push.

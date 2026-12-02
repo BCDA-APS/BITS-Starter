@@ -13,7 +13,7 @@ classifiers = []
 # https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license
 license = "LicenseRef-ANL-Open-Source-License"
 license-files = ["LICEN[CS]E*"]
-dependencies = [ "apsbits"]
+dependencies = [ "apsbits>=2.0.4"]
 
 authors = [
     { name = "Eric Codrea", email = "ecodrea@anl.gov" },

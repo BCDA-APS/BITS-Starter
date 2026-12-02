@@ -107,4 +107,6 @@ jobs:
         shell: bash -l {0}
         run: |
           set -vxeuo pipefail
-          pip install -e .
+          # Name apsbits explicitly so a cached env can't keep an older release.
+          pip install --upgrade -e . apsbits
+          pip show apsbits
